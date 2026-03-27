@@ -1,0 +1,185 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <title>Button Examples</title>
+    <style>
+        .note {
+            color: gray;
+            font-style: italic;
+        }
+    </style> 
+</head>
+<body>
+
+    <h1>All JavaScript Buttons</h1>
+
+    <div>
+        <button onclick="alert('Hello')">Click for Alert</button>
+    </div>
+
+    <div>
+        <button onclick="sayHello()">Click for Function</button>
+    </div>
+
+    <div>    
+        <button onclick="changeText()">Click to Change Text</button>
+    </div> 
+    
+    <div>  
+        <button onclick="incrementCounter()">Click to Increase</button>
+    </div>
+
+    <div>  
+        <input type="text" id="nameInput" placeholder="Your name here">
+        <button onclick="greetUser()">Greet Me</button>
+    </div>
+
+    <div>
+        <input type="number" id="ageInput" placeholder="Enter age">
+        <button onclick="checkAge()">Check Age</button>
+    </div>
+
+    <div>
+        <input type="number" id="num1" placeholder="First Number">
+    <input type="number" id="num2" placeholder="Second Number">
+
+    <button onclick="addNumbers()">Add</button>
+    <button onclick="subtractNumbers()">Subtract</button>
+    <button onclick="multiplyNumbers()">Multiply</button>
+    <button onclick="divideNumbers()">Divide</button>
+
+    <div class="output" id="sumResult">Result: 0</div>
+    </div>
+
+    <div>
+        <div class="sample">
+            <div id="light" style="background-color: gray; padding: 20px; text-align: center; border-radius: 5px; margin-bottom: 10px;">
+                Light is OFF
+            </div>
+            <button onclick="toggleLight()"> Toggle Light</button>
+        </div>
+
+    </div>
+
+    <p id="result"></p>
+    <p id="output"></p>
+    <p id="countDisplay">0</p>
+    <p id="demo"></p>
+    <p id="ageResult"></p>
+    <p id="sumResult">Result: 0</p>
+
+    <script>
+        // SAMPLE 2
+        function sayHello() {
+            let message = "Hello from the Function";
+            alert(message);
+            document.getElementById("output").innerHTML = message;
+            console.log("Sample 2: Button was Clicked");
+        }
+
+        // SAMPLE 3
+        function changeText() {
+            document.getElementById("demo").innerHTML =
+                "Text Changed! Button was Clicked at " + new Date().toLocaleString();
+            console.log("Sample 3: Text Changed Successfully");
+        }
+
+        // SAMPLE 4
+        let count = 0;
+        function incrementCounter() {
+            count++;
+            document.getElementById("countDisplay").innerHTML = count;
+            console.log("Sample 4: Count = " + count); 
+        }
+
+        // SAMPLE 5
+        function greetUser() {
+            let name = document.getElementById("nameInput").value;
+
+            if (name === "") {
+                name = "Guest";
+            }
+
+            let message = "Hello, " + name + "!";
+            document.getElementById("result").innerHTML = message;
+
+            console.log("Sample 5: " + message);
+        }
+
+        // SAMPLE 6
+        function checkAge() {
+            let age = document.getElementById("ageInput").value;
+            let result;
+
+            if (age >= 18) {
+                result = "You are an Adult! (Age: " + age + ")";
+                console.log("Sample 6: Adult - " + age);
+            } else {
+                result = "You are a Minor! (Age: " + age + ")";
+                console.log("Sample 6: Minor - " + age);
+            }
+
+            document.getElementById("ageResult").innerHTML = result;
+        }
+
+        // SAMPLE 7
+        function addNumbers() {
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        let result = a + b;
+        document.getElementById("sumResult").innerHTML = "Result: " + result;
+        console.log("Add: " + result);
+    }
+
+    function subtractNumbers() {
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        let result = a - b;
+        document.getElementById("sumResult").innerHTML = "Result: " + result;
+        console.log("Subtract: " + result);
+    }
+
+    function multiplyNumbers() {
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        let result = a * b;
+        document.getElementById("sumResult").innerHTML = "Result: " + result;
+        console.log("Multiply: " + result);
+    }
+
+    function divideNumbers() {
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        if (b === 0) {
+            document.getElementById("sumResult").innerHTML = "Error: Cannot divide by zero";
+            console.log("Divide: Error - division by zero");
+        } else {
+            let result = a / b;
+            document.getElementById("sumResult").innerHTML = "Result: " + result;
+            console.log("Divide: " + result);
+        }
+       //SAMPLE 8
+        let isLightOn = false;
+            function toggleLight() {
+                isLightOn = !isLightOn;
+
+                let light = document.getElementById("light");
+            }
+                if(isLightOn) {
+                    light.innerHTML = "Light is On";
+                    light.style.backgroundColor = "red";
+                    light.style.color = "black";
+
+
+                } else {
+                    light.innerHTML = "Light is OFF";
+                    light.style.backgroundColor = "gray";
+                    light.style.color = "white";
+
+        }
+    }
+    
+    </script>
+
+</body>
+</html>
